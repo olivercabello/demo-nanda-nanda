@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCE DragoAE - Gestión de Cuidados NNN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos específicos imitando Selene */
+        :root {
+            --selene-blue: #005596;
+            --selene-light-blue: #e6eff8;
+            --selene-border: #ccd6e0;
+            --selene-header-bg: #f2f5f8;
+        }
+        body { background-color: #f4f7fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .selene-panel { background: white; border: 1px solid var(--selene-border); border-radius: 4px; overflow: hidden; }
+        .selene-header { background-color: var(--selene-header-bg); border-bottom: 1px solid var(--selene-border); padding: 8px 12px; font-weight: bold; color: var(--selene-blue); font-size: 0.85rem; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+        .selene-btn-primary { background-color: var(--selene-blue); color: white; padding: 4px 12px; border-radius: 3px; font-size: 0.75rem; transition: background 0.2s; }
+        .selene-btn-primary:hover { background-color: #003d6b; }
+        .selene-input { border: 1px solid var(--selene-border); padding: 6px; border-radius: 2px; font-size: 0.85rem; outline: none; }
+        .selene-input:focus { border-color: var(--selene-blue); }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+
+    <div class="max-w-7xl mx-auto flex justify-between items-center mb-6 bg-white p-4 selene-panel">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#005596] rounded flex items-center justify-center text-white font-bold text-xl">D</div>
+            <div>
+                <h1 class="text-lg font-bold text-slate-800 leading-tight">Módulo de Enfermería NANDA-NOC-NIC</h1>
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-widest">Diagnósticos Enfermeros</p>
+                <p class="text-[8px] text-slate-500 font-bold uppercase tracking-widest">Definiciones y clasificación 2024-2026 de NANDA International. Edición 13. Copyright © 2025 Elsevier España.</p>
+            </div>
+        </div>
+        <button id="btn-reset" class="text-red-600 text-xs font-bold border border-red-200 px-3 py-1.5 rounded hover:bg-red-50">Limpiar Formulario</button>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <div class="lg:col-span-4 space-y-6">
+            <div class="selene-panel">
+                <div class="selene-header">1. Selección de Servicio</div>
+                <div class="p-4 bg-white">
+                    <input type="text" id="filter-especialidad" placeholder="Filtrar por nombre o código..." class="w-full selene-input mb-3">
+                    <div id="lista-especialidades" class="max-h-56 overflow-y-auto custom-scrollbar border border-slate-100 rounded"></div>
+                </div>
+            </div>
+
+            <div class="selene-panel">
+                <div class="selene-header">2. Selección NANDA-I</div>
+                <div class="p-4">
+                    <select id="select-nanda" disabled class="w-full selene-input font-bold disabled:bg-slate-50 disabled:text-slate-400">
+                        <option value="">-- Primero elija un servicio --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+            
+            <div class="selene-panel border-l-4 border-l-[#005596]">
+                <div class="selene-header">
+                    <span>Diagnósticos en el Plan (Juicio Clínico)</span>
+                    <button onclick="copySection('nanda')" class="selene-btn-primary">Copiar</button>
+                </div>
+                <div id="resumen-nanda" class="p-4 flex flex-wrap gap-2 text-sm italic text-slate-400">
+                    No se han seleccionado diagnósticos...
+                </div>
+            </div>
+
+            <div class="selene-panel border-l-4 border-l-emerald-500">
+                <div class="selene-header">
+                    <span>Resultados de Enfermería [NOC]</span>
+                    <button onclick="copySection('noc')" class="selene-btn-primary">Copiar Resultados</button>
+                </div>
+                <div id="contenedor-noc" class="p-4 space-y-4 min-h-[100px]">
+                    <p class="text-center text-slate-300 py-10 text-sm italic">Esperando datos de entrada...</p>
+                </div>
+            </div>
+
+            <div class="selene-panel border-l-4 border-l-amber-500">
+                <div class="selene-header">
+                    <span>Intervenciones y Actividades [NIC]</span>
+                    <button onclick="copySection('nic')" class="selene-btn-primary">Copiar Plan Acción</button>
+                </div>
+                <div id="contenedor-nic" class="p-4 space-y-4 min-h-[100px]">
+                    <p class="text-center text-slate-300 py-10 text-sm italic">Esperando datos de entrada...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
